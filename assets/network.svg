@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506" font-family="Arial,sans-serif"><defs>
+<linearGradient id="bg" x2="30%" y2="95%"><stop stop-color="#091326"/><stop offset="1" stop-color="#163880"/></linearGradient>
+<pattern id="grid" height="48" width="84" patternUnits="userSpaceOnUse"><path d="M0 24 42 0 84 24 42 48Z" stroke="#648cff" opacity=".3" fill="none"/></pattern>
+<g id="layer" stroke="#80abff" stroke-linejoin="round" stroke-width="1.5"><path d="m0 0 91 50v27L0 27Z" fill="#153677"/><path d="m91 50 91-50v27L91 77Z" fill="#0b1d44"/><path d="m0 0 91-50 91 50-91 50Z" fill="#3561d4"/><path d="m13 21 36 20" stroke="#618bf8" stroke-width="5"/><circle cx="76" cy="55" r="4" fill="#63fff0"/></g>
+<g id="server"><use href="#layer" y="76"/><use href="#layer" y="38"/><use href="#layer"/><path d="m55 0 36-20 36 20-36 20Z" fill="#71a7ff"/></g>
+</defs>
+<path fill="url(#bg)" d="M0 0H900V506H0z"/><path fill="url(#grid)" d="M0 0H900V506H0z"/>
+<path d="M186 286 450 133 714 286 450 429Z" stroke="#76eeff" fill="none" stroke-width="4" stroke-dasharray="10 7"/>
+<use href="#server" x="92" y="209"/><use href="#server" x="359" y="94"/><use href="#server" x="626" y="209"/>
+<path d="M450 247v139" stroke="#78eeff" stroke-width="4" stroke-dasharray="10 6"/>
+<use href="#layer" x="359" y="373"/><path d="m359 373 91-50 91 50-91 50Z" fill="#83e5ff"/></svg>
