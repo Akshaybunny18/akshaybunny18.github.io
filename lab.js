@@ -6,8 +6,25 @@
   const ink = document.createElement("canvas");
   ink.width = ink.height = 28;
   const pen = ink.getContext("2d", { willReadFrequently: true });
-  pen.lineWidth = 2.65;
+  // Mean round-capped stroke width estimated from the 60,000 MNIST training digits.
+  const brushWidth = 2.48;
+  const sampleWidth = 2.65;
   pen.lineJoin = pen.lineCap = "round";
+  // Keep the cursor footprint in sync with the scaled 28 × 28 drawing surface.
+  function sizeBrushCursor() {
+    const diameter = (canvas.getBoundingClientRect().width * brushWidth) / ink.width;
+    if (!diameter) return;
+    const center = Math.ceil(diameter / 2) + 2;
+    const size = center * 2;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
+      <g fill="none" transform="translate(${center} ${center})">
+        <circle r="${diameter / 2}" stroke="black" stroke-width="2.5"/>
+        <circle r="${diameter / 2}" stroke="white" stroke-width="1.25"/>
+      </g></svg>`;
+    canvas.style.cursor = `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${center} ${center}, crosshair`;
+  }
+  sizeBrushCursor();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(sizeBrushCursor).observe(canvas);
   const sample = get("sample");
   const note = get("lab-note");
   const backgrounds = document.querySelectorAll("[data-canvas-bg]");
@@ -202,7 +219,10 @@
     sample.value = value;
     blank = custom = value === "draw";
     pen.clearRect(0, 0, 28, 28);
-    if (!blank) pen.stroke(new Path2D(digitPaths[value]));
+    if (!blank) {
+      pen.lineWidth = sampleWidth;
+      pen.stroke(new Path2D(digitPaths[value]));
+    }
     draw();
   }
   sample.onchange = () => reset(sample.value);
@@ -211,6 +231,7 @@
     const rect = canvas.getBoundingClientRect();
     return [((e.clientX - rect.left) * 28) / rect.width, ((e.clientY - rect.top) * 28) / rect.height];
   }
+  let previousStrokes;
   canvas.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
@@ -218,6 +239,8 @@
     drawing = true;
     blank = false;
     const [x, y] = coords(e);
+    pen.lineWidth = brushWidth;
+    previousStrokes = pen.getImageData(0, 0, ink.width, ink.height);
     pen.beginPath();
     pen.moveTo(x, y);
     pen.lineTo(x + 0.01, y);
@@ -228,13 +251,14 @@
     if (!drawing || !canvas.hasPointerCapture(e.pointerId)) return;
     const [x, y] = coords(e);
     pen.lineTo(x, y);
+    // Paint this stroke once so overlapping joins don't thicken slow lines.
+    pen.putImageData(previousStrokes, 0, 0);
     pen.stroke();
-    pen.beginPath();
-    pen.moveTo(x, y);
     draw();
   };
   canvas.onlostpointercapture = () => {
     drawing = false;
+    previousStrokes = null;
     draw();
   };
   reset("4");
