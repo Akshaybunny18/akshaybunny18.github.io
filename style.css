@@ -761,6 +761,34 @@ small {
 #copy {
   border: 1px solid var(--line);
 }
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 520;
+}
+.profiles a:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.profiles a:first-child svg:first-child {color: #0a75c9}
+.profiles a svg:last-child {width: 14px; height: 14px}
+@media (max-width: 580px) {
+  .profiles {display: grid; grid-template-columns: 1fr 1fr; gap: 10px}
+  .profiles a {justify-content: center; padding-inline: 6px; gap: 7px}
+  .profiles a:first-child {grid-column: 1 / -1}
+}
 footer {
   border-top: 1px solid var(--line);
   padding: 26px 0;
@@ -1015,7 +1043,12 @@ dialog h3 {
     font-size: 17px;
   }
   .actions {
-    gap: 16px;
+    gap: clamp(7px, calc(20vw - 56px), 16px);
+  }
+  .actions .primary {
+    padding: 0 16px;
+    white-space: nowrap;
+    gap: 9px;
   }
   .filters button {
     padding: 0 10px;
