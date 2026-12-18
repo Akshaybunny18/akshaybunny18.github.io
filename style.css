@@ -506,7 +506,8 @@ dialog p {
   padding-bottom: 20px;
   border-bottom: 1px solid var(--line);
 }
-.experience a {
+.experience a,
+.experience .research {
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
   display: flex;
@@ -515,6 +516,9 @@ dialog p {
   font-size: 21px;
   font-weight: 540;
   letter-spacing: -0.035em;
+}
+.experience .research {
+  display: block;
 }
 small {
   display: block;
@@ -527,6 +531,13 @@ small {
 #contact h2 {
   font-size: clamp(70px, 9vw, 136px);
   margin: 24px 0;
+}
+.roles {
+  color: var(--muted);
+  font-size: clamp(17px, 1.45vw, 21px);
+  max-width: 34em;
+  margin-bottom: 20px;
+  text-wrap: pretty;
 }
 .contact-line {
   gap: 12px;
@@ -584,8 +595,15 @@ dialog h3 {
   margin: 25px 0 9px;
   letter-spacing: -0.035em;
 }
-dialog .primary {
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-top: 30px;
+}
+.project-links .more {
+  margin: 0;
 }
 @media (max-width: 1080px) {
   .wrap {

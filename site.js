@@ -6,7 +6,7 @@ const projects = [
     image: "digits",
     summary:
       "How I traced a CNN’s reliance on color and raised accuracy on unfamiliar digit colors from 11.2% to 95.3%.",
-    stack: ["Python", "CNNs", "Grad-CAM"],
+    stack: ["PyTorch", "CNNs", "Grad-CAM"],
     problem:
       "On Colored MNIST, a digit usually appears in the same color. A classifier can get most examples right by learning the color and ignoring the shape. I wanted to see exactly where that shortcut showed up.",
     build:
@@ -15,19 +15,19 @@ const projects = [
       "I trained a larger CNN with color jitter and a loss that encourages consistent predictions on color and grayscale views. Accuracy on the out-of-distribution test went from 11.2% to 95.3%, while in-distribution validation accuracy fell from 97.5% to 94.4%.",
   },
   {
-    name: "Listing Agent",
+    name: "Seller Listing Assistant",
     type: "AI/ML",
     slug: "ListingAgent",
     image: "agent",
     summary:
-      "A conversational assistant that turns a seller’s product description into a validated e-commerce listing.",
-    stack: ["Python", "LangChain", "Flask"],
+      "An AI assistant that checks product details, asks sellers for missing information and hands difficult cases to a person.",
+    stack: ["Python", "LangChain", "Flask", "Pydantic"],
     problem:
       "A seller can describe a product in a sentence, but a marketplace needs a consistent set of fields before it can publish a listing.",
     build:
-      "I used LangChain for the conversation and Flask for the application. The agent collects product details through dialogue and checks that the listing is complete before publishing.",
+      "The model extracts fields from prose, bullet points or JSON. It can call tools to check the listing, publish it or bring in a human. Python code checks the category rules before allowing publication, even if the seller asks the model to skip validation.",
     result:
-      "Sellers can use the same conversation to describe the item, fill in missing information and publish the listing. The project connects a language model to a specific action in a business workflow.",
+      "Sellers can correct a missing field in the same conversation. Retrying a successful publish won’t create a duplicate listing. I wrote 18 offline unit tests using a simulated language model so I could check the workflow without calling a live API.",
   },
   {
     name: "Distributed File System",
@@ -35,17 +35,18 @@ const projects = [
     slug: "Network-File-System",
     image: "network",
     summary:
-      "A multithreaded file system that coordinates concurrent reads, writes and streaming across replicated storage servers.",
+      "A file system built on TCP that supports concurrent editing, streaming and replication across up to 16 storage servers.",
     stack: ["C", "POSIX threads", "Networking"],
     problem:
       "A client needs to locate a file and check permissions before reading it. Routing every byte through the service that makes those decisions would put it in the middle of every transfer.",
     build:
       "The name server indexes file paths in a trie, caches repeated lookups with an LRU policy and checks access rights. Authorized clients connect directly to the storage server for the transfer.",
     result:
-      "The design separates metadata lookups from file traffic. Storage servers handle read and write locks, replication and undo operations, while clients use a single shell to access files across nodes.",
+      "Two clients can edit different sentences in the same document because the server locks individual sentences. The system checkpoints metadata every 30 seconds and replicates file data across storage servers.",
   },
   {
     name: "Infinium",
+    demo: "https://infinium-fest.vercel.app/",
     type: "Full-stack",
     slug: "MERN",
     image: "festival",
@@ -53,11 +54,11 @@ const projects = [
       "A campus platform where clubs run events and merchandise sales, and students register and check in with QR tickets.",
     stack: ["React", "Node.js", "MongoDB", "Redis"],
     problem:
-      "A campus festival needs different workflows for students, club organizers and administrators. Organizers also need to change registration forms and track merchandise without changing the site.",
+      "The registration page made students wait for a confirmation email to send. Deployments without a Redis server also needed a way to keep registrations working.",
     build:
-      "I worked on a MERN application with role-based access, configurable forms, ticketing and merchandise inventory. The deployment setup includes Redis caching, Docker and Kubernetes.",
+      "I built separate workflows for participants, organizers and administrators. I moved email delivery out of the registration request and made the application fall back to MongoDB when Redis is unavailable.",
     result:
-      "Organizers can follow an event from registration through attendance. Prometheus metrics and Grafana dashboards give the team a way to monitor the running application.",
+      "Students can finish registering before their email arrives. Organizers can approve payments, scan QR tickets and export attendance data. I deployed the app on Vercel and Render and used Prometheus and Grafana to monitor it.",
   },
 ];
 
@@ -75,7 +76,10 @@ function openProject(project) {
     <h3>The problem</h3><p>${project.problem}</p>
     <h3>Approach</h3><p>${project.build}</p>
     <h3>Outcome</h3><p>${project.result}</p>
-    <a class="pill primary" target="_blank" rel="noopener" href="https://github.com/Akshaybunny18/${project.slug}">View on GitHub ${arrow}</a>`;
+    <div class="project-links">
+      <a class="pill primary" target="_blank" rel="noopener" href="https://github.com/Akshaybunny18/${project.slug}">View on GitHub ${arrow}</a>
+      ${project.demo ? `<a class="more" target="_blank" rel="noopener" href="${project.demo}">Live demo ${arrow}</a>` : ""}
+    </div>`;
   dialog.showModal();
   dialog.scrollTop = 0;
 }
