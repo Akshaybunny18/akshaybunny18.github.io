@@ -4,6 +4,8 @@ const projects = [
     type: "Systems",
     slug: "Network-File-System",
     image: "network",
+    preview:
+      "A read request goes to the name server for authorization. The client then reads the file directly from storage.",
     highlight: "Up to 16 servers",
     summary:
       "A file system built on TCP that supports concurrent editing, streaming and replication across up to 16 storage servers.",
@@ -20,6 +22,8 @@ const projects = [
     type: "AI/ML",
     slug: "SpuriousCNN",
     image: "digits",
+    preview:
+      "Grad-CAM overlays for the orange four on black. The baseline predicts 6 at 95.8% confidence and the retrained model predicts 4 at 86.4%.",
     highlight: "10,000 test images",
     lab: "#lab",
     action: "Try the models",
@@ -38,6 +42,8 @@ const projects = [
     type: "Systems",
     slug: "Advanced_C-Shell",
     image: "shell",
+    preview:
+      "Sample session in the C shell, using hop and reveal to find jobs.c, then activities to inspect a background process.",
     highlight: "Shell · UDP · xv6",
     summary:
       "A Unix shell with job control, a reliable transport protocol over UDP and a comparison of CPU scheduling policies in xv6.",
@@ -54,6 +60,8 @@ const projects = [
     type: "AI/ML",
     slug: "ListingAgent",
     image: "agent",
+    preview:
+      "The lab’s example headphones need a second product photo and a warranty term before the seller can publish.",
     highlight: "18 offline tests",
     lab: "#lab-listing",
     action: "Try the rules",
@@ -74,6 +82,7 @@ const projects = [
     type: "Full-stack",
     slug: "MERN",
     image: "festival",
+    preview: "Infinium’s public landing page on desktop and sign-in screen on mobile.",
     highlight: "3 user roles",
     fde: true,
     summary:
@@ -95,10 +104,47 @@ const arrow = '<svg aria-hidden="true"><use href="#up-right"/></svg>';
 const stack = (project) =>
   '<div class="stack">' + project.stack.map((item) => "<span>" + item + "</span>").join("") + "</div>";
 
+function projectPreview(project) {
+  const pictures = {
+    network: `<img loading="lazy" src="assets/flow.webp" alt="">
+      <svg class="packet-flow" viewBox="0 0 960 540" aria-hidden="true">
+        <path d="M146 320C251 134 336 99 481 140"/>
+        <path d="M481 140C336 99 251 134 146 320"/>
+        <path d="M146 320C350 444 600 190 815 320"/>
+        <path d="M815 320C613 524 369 230 146 320"/>
+      </svg>`,
+    digits: `<img loading="lazy" src="assets/activation.webp" alt=""><span class="scan"></span>`,
+    shell: `<span class="session">
+      <span><b>&lt;akshay@iiith:~&gt;</b> hop src</span>
+      <span><b>&lt;akshay@iiith:~/src&gt;</b> reveal -l | grep jobs</span>
+      <span>jobs.c</span>
+      <span><b>&lt;akshay@iiith:~/src&gt;</b> sleep 60 &amp;</span>
+      <span>[1] 4218</span>
+      <span><b>&lt;akshay@iiith:~/src&gt;</b> activities</span>
+      <span>[4218] : sleep - <em>Running</em></span>
+      <span><b>&lt;akshay@iiith:~/src&gt;</b> <i></i></span>
+    </span>`,
+    agent: `<img loading="lazy" src="assets/headphones.webp" alt="">
+      <span class="product-check">
+        <span>Audio / Headphones</span><b>Orbit One</b>
+        <span class="check-data">
+          <span>Photos <em class="before">1 / 2</em><em class="after">2 / 2</em></span>
+          <span>Warranty <em class="before">Missing</em><em class="after">12 months</em></span>
+        </span>
+        <strong class="before">× &nbsp; Draft blocked</strong><strong class="after">✓ &nbsp; Ready to publish</strong>
+      </span>`,
+    festival: `<img class="desktop-shot" loading="lazy" src="assets/infinium.png" alt="">
+      <img class="mobile-shot" loading="lazy" src="assets/infinium-mobile.png" alt="">`,
+  };
+  return `<span class="cover view-${project.image}" aria-hidden="true">${pictures[project.image]}</span>`;
+}
+
 function openProject(project) {
   $("#details").innerHTML = `
     <div class="eyebrow">${project.type} / Project notes</div>
-    <h2 id="project-name">${project.name}</h2>${stack(project)}
+    <h2 id="project-name">${project.name}</h2>
+    ${projectPreview(project)}
+    <p class="preview-caption">${project.preview}</p>${stack(project)}
     <h3>The problem</h3><p>${project.problem}</p>
     <h3>Approach</h3><p>${project.build}</p>
     <h3>Outcome</h3><p>${project.result}</p>
@@ -171,7 +217,7 @@ function showProjects(category) {
     card.setAttribute("aria-describedby", project.image + "-summary");
     card.setAttribute("aria-haspopup", "dialog");
     card.innerHTML = `
-      <span class="cover"><img src="assets/${project.image}.svg" loading="lazy" alt=""></span>
+      ${projectPreview(project)}
       <span class="work-id"><span>${project.type}</span><span>${project.highlight}</span></span>
       <div class="card-title"><h3>${project.name}</h3>${arrow}</div>
       <p id="${project.image}-summary">${project.summary}</p>${stack(project)}`;
@@ -191,7 +237,6 @@ function filterProjects(track) {
   showProjects(track);
 }
 for (const button of buttons) button.onclick = () => filterProjects(button.textContent);
-$(".figure-track").onclick = (event) => filterProjects(event.currentTarget.dataset.track);
 $(".actions .primary").onclick = () => filterProjects("All");
 filterProjects("All");
 followProject();

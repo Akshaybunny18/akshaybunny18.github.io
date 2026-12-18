@@ -2,13 +2,15 @@
 
 [Live portfolio](https://akshaybunny18.github.io/) · [Résumé](https://akshaybunny18.github.io/Akshay-Chanda-Resume.pdf)
 
-My work in applied AI, systems and full-stack engineering. The landing page features a draggable sculpture with 130,640 points. Switch figures to see the points move between three parametric curves. Use the arrow keys to rotate and Home to reset.
+My work in applied AI, systems and full-stack engineering. The landing page features a draggable trefoil knot with 130,640 points. Use the arrow keys to rotate and Home to reset.
 
 Choose Black or Light from the header. Black is the default. The background selector and the custom pointer switch in the footer remember your preferences on this device. Touch, reduced motion, forced colors, form controls and the digit canvas use the system pointer.
 
 ## Project walkthroughs
 
-Use the filters to explore projects by discipline. The three sculpture captions are shortcuts to software engineering (Trefoil), AI/ML (Orbit) and forward deployed engineering (Infinity). Open a project and choose **Copy link** to share a specific case study.
+Use the filters to explore projects by discipline. Open a project and choose **Copy link** to share a specific case study.
+
+The Infinium previews are screenshots of the public desktop and mobile pages. The file system and shell previews illustrate a file read and an example session with the custom built-ins. The listing assistant preview uses an original 3D render of the example headphones. The SpuriousCNN preview shows Grad-CAM overlays from the last convolutional layer of each published model for the orange four on a black background. The percentages are confidence scores for that example.
 
 [Try the listing rules](https://akshaybunny18.github.io/#lab-listing) on a fictional draft. The browser simulates the headphones photo and warranty checks and prevents a duplicate submission. The [full agent](https://github.com/Akshaybunny18/ListingAgent) handles natural language and other validation rules. The simulation has no external API calls and publishes nothing.
 
@@ -19,9 +21,9 @@ Serve this directory with any static server, for example `python -m http.server 
 ## Update the portfolio
 
 - Edit the introduction, experience and contact links in `index.html`.
-- Edit the project summaries and case studies at the top of `site.js`. Each image name refers to an SVG in `assets`.
+- Edit the case studies and preview markup in `site.js`. The `image` field selects a design in `projectPreview`. Preview styles are in `previews.css` and the local assets are in `assets`.
 - Edit `resume.html` and print it to `Akshay-Chanda-Resume.pdf` in Chromium using A4 paper with headers and footers disabled.
-- Change the curves in `sculpture.js` and the visual design in `style.css`.
+- Change the trefoil in `sculpture.js` and the visual design in `style.css`.
 - Push to the `main` branch to publish through GitHub Pages.
 
 The site uses self-hosted Inter and IBM Plex Mono. Both font licenses are included in `assets`.

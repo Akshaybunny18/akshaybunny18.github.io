@@ -154,7 +154,6 @@ nav,
 .tools,
 .actions,
 .filters,
-figcaption,
 .contact-line {
   display: flex;
   align-items: center;
@@ -287,8 +286,7 @@ nav a[aria-current]:after {
   height: 41px;
   padding: 0 18px;
 }
-.resume:hover,
-figcaption button:hover {
+.resume:hover {
   border-color: var(--accent);
 }
 .resume svg,
@@ -408,47 +406,6 @@ figure {
 }
 .stage canvas:active {
   cursor: grabbing;
-}
-figcaption {
-  justify-content: center;
-  gap: 20px;
-  color: var(--muted);
-  margin-top: -5px;
-  position: relative;
-}
-.figure-track {
-  display: grid;
-  gap: 3px;
-  min-width: 162px;
-  text-align: center;
-}
-.figure-track .eyebrow {
-  font-size: 10px;
-}
-.figure-track strong {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 540;
-}
-.figure-track strong svg {
-  color: var(--accent);
-}
-.figure-track:hover strong {
-  color: var(--accent);
-}
-figcaption button {
-  width: 33px;
-  height: 33px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--ink);
-}
-figcaption svg {
-  width: 15px;
-  height: 15px;
 }
 .section {
   border-top: 1px solid var(--line);
@@ -571,15 +528,12 @@ footer {
   border-radius: 18px;
   background: var(--soft);
 }
-.cover img {
+.cover > img:only-of-type {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.1, 1);
-}
-.project:hover img {
-  transform: scale(1.04);
 }
 .card-title {
   display: flex;
@@ -1208,12 +1162,6 @@ dialog h3 {
   }
 }
 @media (max-width: 420px) {
-  .figure-track {
-    min-width: 143px;
-  }
-  figcaption {
-    gap: 12px;
-  }
   #backgrounds {
     right: -68px;
   }
