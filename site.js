@@ -4,6 +4,9 @@ const projects = [
     type: "AI/ML",
     slug: "SpuriousCNN",
     image: "digits",
+    highlight: "10,000 test images",
+    lab: "#lab",
+    action: "Try the models",
     summary:
       "Two neural networks, one handwritten digit. Change its color to see how each model makes a prediction.",
     stack: ["PyTorch", "CNNs", "Grad-CAM"],
@@ -19,6 +22,10 @@ const projects = [
     type: "AI/ML",
     slug: "ListingAgent",
     image: "agent",
+    highlight: "18 offline tests",
+    lab: "#lab-listing",
+    action: "Try the rules",
+    fde: true,
     summary:
       "An AI assistant that checks product details, asks sellers for missing information and hands difficult cases to a person.",
     stack: ["Python", "LangChain", "Flask", "Pydantic"],
@@ -34,6 +41,7 @@ const projects = [
     type: "Systems",
     slug: "Network-File-System",
     image: "network",
+    highlight: "Up to 16 servers",
     summary:
       "A file system built on TCP that supports concurrent editing, streaming and replication across up to 16 storage servers.",
     stack: ["C", "POSIX threads", "Networking"],
@@ -50,6 +58,8 @@ const projects = [
     type: "Full-stack",
     slug: "MERN",
     image: "festival",
+    highlight: "3 user roles",
+    fde: true,
     summary:
       "A campus platform where clubs run events and merchandise sales, and students register and check in with QR tickets.",
     stack: ["React", "Node.js", "MongoDB", "Redis"],
@@ -79,13 +89,40 @@ function openProject(project) {
     <div class="project-links">
       <a class="pill primary" target="_blank" rel="noopener" href="https://github.com/Akshaybunny18/${project.slug}">View on GitHub ${arrow}</a>
       ${project.demo ? `<a class="more" target="_blank" rel="noopener" href="${project.demo}">Live demo ${arrow}</a>` : ""}
-      ${project.slug === "SpuriousCNN" ? '<a class="more lab-link" href="#lab">Try the models ↓</a>' : ""}
+      ${project.lab ? `<a class="more lab-link" href="${project.lab}">${project.action} ↓</a>` : ""}
+      <button class="case-copy" type="button" aria-live="polite">Copy link</button>
     </div>`;
   const toLab = dialog.querySelector(".lab-link");
   if (toLab) toLab.onclick = () => dialog.close();
+  const copy = dialog.querySelector(".case-copy");
+  copy.onclick = async () => {
+    const link = new URL("https://akshaybunny18.github.io/");
+    link.hash = "work/" + project.slug;
+    try {
+      await navigator.clipboard.writeText(link.href);
+      copy.textContent = "Link copied";
+    } catch {
+      const field = document.createElement("input");
+      field.readOnly = true;
+      field.setAttribute("aria-label", "Project link");
+      field.value = link.href;
+      copy.replaceWith(field);
+      field.select();
+    }
+  };
   dialog.showModal();
   dialog.scrollTop = 0;
 }
+function followProject() {
+  const current = projects.find((p) => location.hash === "#work/" + p.slug);
+  if (!current) return;
+  $("#work").scrollIntoView({ behavior: "instant" });
+  openProject(current);
+}
+dialog.addEventListener("close", () => {
+  if (location.hash.startsWith("#work/")) history.replaceState(null, "", "#work");
+});
+window.addEventListener("hashchange", followProject);
 $("#dismiss").onclick = () => dialog.close();
 dialog.onclick = (event) => {
   const { left, right, top, bottom } = dialog.getBoundingClientRect();
@@ -98,8 +135,12 @@ dialog.onclick = (event) => {
 
 function showProjects(category) {
   $("#projects").replaceChildren();
+  $("#filter-note").textContent =
+    category === "FDE"
+      ? "Forward deployed engineering · How I handled missing product details and slow event registrations."
+      : "";
   for (const project of projects) {
-    if (category !== "All" && category !== project.type) continue;
+    if (category === "FDE" ? !project.fde : category !== "All" && category !== project.type) continue;
     const entry = document.createElement("article");
     const card = document.createElement("button");
     card.className = "project";
@@ -108,6 +149,7 @@ function showProjects(category) {
     card.setAttribute("aria-haspopup", "dialog");
     card.innerHTML = `
       <span class="cover"><img src="assets/${project.image}.svg" loading="lazy" alt=""></span>
+      <span class="work-id"><span>${project.type}</span><span>${project.highlight}</span></span>
       <div class="card-title"><h3>${project.name}</h3>${arrow}</div>
       <p id="${project.image}-summary">${project.summary}</p>${stack(project)}`;
     card.onclick = () => openProject(project);
@@ -116,7 +158,7 @@ function showProjects(category) {
     resources.innerHTML = `
       <a href="https://github.com/Akshaybunny18/${project.slug}" aria-label="${project.name} on GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg>Source</a>
       ${project.demo ? `<a target="_blank" rel="noopener" href="${project.demo}">Live demo ${arrow}</a>` : ""}
-      ${project.slug === "SpuriousCNN" ? '<a href="#lab">Try the models <svg><use href="#down"/></svg></a>' : ""}`;
+      ${project.lab ? `<a href="${project.lab}">${project.action} <svg><use href="#down"/></svg></a>` : ""}`;
     entry.append(card, resources);
     $("#projects").append(entry);
   }
@@ -127,6 +169,7 @@ for (const button of buttons)
     showProjects(button.textContent);
   };
 showProjects("All");
+followProject();
 
 const root = document.documentElement;
 const theme = $("#theme");

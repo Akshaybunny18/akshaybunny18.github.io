@@ -2,6 +2,9 @@
 (() => {
   const canvas = document.querySelector(".stage canvas");
   const ctx = canvas.getContext("2d");
+  const reset = document.getElementById("recenter");
+  const angles = document.getElementById("angles");
+  const degrees = (angle) => ((Math.round((angle * 180) / Math.PI) % 360) + 360) % 360;
   const { sin, cos, PI } = Math;
   const TAU = PI * 2;
   const figures = [
@@ -14,7 +17,14 @@
     tilt = 0,
     drag,
     frame;
-  const cloud = new Float32Array(140000 * 4);
+  const cloud = new Float32Array(920 * 142 * 4);
+  const positions = new Float32Array(cloud.length);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const image = ctx.createImageData(canvas.width, canvas.height);
+  const pixels = new Uint32Array(image.data.buffer);
+  const palette = new Uint32Array(2);
+  new Uint8Array(palette.buffer).set([16, 53, 237, 0, 112, 150, 255, 0]);
+  let transition = null;
   let count;
   function model() {
     const [, curve, radius, angle] = figures[index];
@@ -46,8 +56,23 @@
       }
     }
   }
-  function render() {
+  // Draw subpixel squares in a shared buffer instead of 130,640 separate canvas commands.
+  function point(x, y, size, opacity) {
+    const w = image.width;
+    if (x < 0 || y < 0 || x + size >= w || y + size >= image.height) return;
+    for (let row = y | 0; row < y + size; row++) {
+      const fraction = (Math.min(row + 1, y + size) - Math.max(row, y)) * opacity;
+      for (let col = x | 0; col < x + size; col++) {
+        const i = (row * w + col) * 4 + 3;
+        const coverage = fraction * (Math.min(col + 1, x + size) - Math.max(col, x));
+        image.data[i] += (255 - image.data[i]) * coverage;
+      }
+    }
+  }
+  function render(time = performance.now()) {
     frame = null;
+    angles.textContent = "X " + degrees(tilt) + "°  /  Y " + degrees(turn) + "°";
+    reset.hidden = !turn && !tilt;
     const dark = document.documentElement.dataset.theme === "dark";
     const a = turn + (index === 0 ? 0.28 : 0.05);
     const b = tilt + (index === 1 ? 0.92 : -0.19);
@@ -58,20 +83,39 @@
     const s = canvas.height / (index === 0 ? 8.03 : 8.35);
     const cx = canvas.width / 2,
       cy = canvas.height / 2;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = dark ? "#7096ff" : "#1035ed";
+    pixels.fill(palette[Number(dark)]);
+    const progress =
+      transition && !reduced.matches ? Math.min(1, Math.max(0, (time - transition.start) / 850)) : 1;
+    if (progress === 1) transition = null;
+    const blend = progress * progress * (3 - 2 * progress);
+    const roll = 0.16 * sin(PI * blend);
+    const cr = cos(roll),
+      sr = sin(roll);
     for (let k = 0; k < count; k += 4) {
       const x = cloud[k],
         y = cloud[k + 1],
         z = cloud[k + 2];
       const rx = ca * x + sa * z,
         rz = ca * z - sa * x;
-      const ry = cb * y - sb * rz,
+      let X = rx * s,
+        Y = (cb * y - sb * rz) * s,
         depth = cb * rz + sb * y;
+      if (transition) {
+        const from = transition.from;
+        const ix = from[k] + blend * (X - from[k]);
+        const iy = from[k + 1] + blend * (Y - from[k + 1]);
+        X = cr * ix - sr * iy;
+        Y = sr * ix + cr * iy;
+        depth = from[k + 2] + blend * (depth - from[k + 2]);
+      }
+      positions[k] = X;
+      positions[k + 1] = Y;
+      positions[k + 2] = depth;
       const size = (2.26 + depth * 0.4) * cloud[k + 3];
-      ctx.globalAlpha = 0.69 + 0.14 * depth;
-      ctx.fillRect(cx + rx * s, cy + ry * s, size, size);
+      point(cx + X, cy + Y, size, Math.min(1, 0.69 + 0.14 * depth));
     }
+    ctx.putImageData(image, 0, 0);
+    if (transition) schedule();
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(render);
@@ -82,22 +126,16 @@
       "Fig. 0" + (index + 1) + "  /  " + figures[index][0];
     turn = tilt = 0;
     model();
+    transition = reduced.matches ? null : { from: positions.slice(), start: performance.now() };
     schedule();
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      canvas.animate(
-        [
-          { opacity: 0.25, transform: "scale(.95)" },
-          { opacity: 1, transform: "scale(1)" },
-        ],
-        { duration: 330, easing: "ease-out" },
-      );
   }
   canvas.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
     drag = [e.clientX, e.clientY, turn, tilt];
   });
   canvas.addEventListener("pointermove", (e) => {
-    if (!drag) return;
+    if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
     turn = drag[2] + (e.clientX - drag[0]) * 0.009;
     tilt = drag[3] - (e.clientY - drag[1]) * 0.009;
     schedule();
@@ -129,6 +167,11 @@
   });
   document.querySelector("#next").onclick = () => change(1);
   document.querySelector("#prev").onclick = () => change(-1);
+  reset.onclick = () => {
+    turn = tilt = 0;
+    canvas.focus({ preventScroll: true });
+    schedule();
+  };
   new MutationObserver(schedule).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme"],

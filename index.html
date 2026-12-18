@@ -13,9 +13,11 @@
   <link rel="icon" href="assets/ac.svg">
   <script>try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interaction.css">
   <script defer src="site.js"></script>
   <script defer src="sculpture.js"></script>
   <script defer src="lab.js"></script>
+  <script defer src="interaction.js"></script>
 </head>
 <body id="home">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +39,7 @@
       <nav id="nav" aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
         <a href="#work">Work</a>
-        <a href="#lab">ML lab</a>
+        <a href="#lab">Lab</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -53,7 +55,7 @@
       <div class="intro">
         <div class="eyebrow status"><i></i>Open to opportunities</div>
         <h1 id="name">Akshay<br>Chanda<span>.</span></h1>
-        <p>I research <strong>efficient AI</strong> at IIIT Hyderabad and build <strong>software</strong> used by <strong>2,000+ students</strong>.</p>
+        <p>I build <strong>software for 2,000+ students</strong> and research how to run <strong>AI models</strong> more efficiently at IIIT Hyderabad.</p>
         <div class="actions">
           <a class="primary pill" href="#work">View work <svg><use href="#down"/></svg></a>
           <a href="https://github.com/Akshaybunny18" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg></a>
@@ -64,7 +66,13 @@
       </div>
       <figure aria-label="Interactive mathematical sculptures">
         <div class="stage">
+          <div class="axes" aria-hidden="true">
+            <span class="point-count">130,640 points</span>
+            <span id="angles"></span>
+            <span class="rotate-hint">Drag to rotate</span>
+          </div>
           <canvas width="1200" height="1050" tabindex="0" role="img" aria-label="Point sculpture. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+          <button id="recenter" hidden>Reset view</button>
         </div>
         <figcaption>
           <button type="button" aria-label="Previous sculpture" id="prev"><svg class="reverse"><use href="#right"/></svg></button>
@@ -82,11 +90,15 @@
             <button aria-pressed="false">AI/ML</button>
             <button aria-pressed="false">Systems</button>
             <button aria-pressed="false">Full-stack</button>
+            <button aria-pressed="false" title="Forward deployed engineering">FDE</button>
           </div>
         </div>
+        <p id="filter-note" role="status"></p>
         <div id="projects"></div>
         <details class="archive">
-          <summary>More projects <span class="eyebrow">04</span></summary>
+          <summary>More projects <span class="eyebrow">06</span></summary>
+          <a href="https://github.com/Akshaybunny18/NN_scratch" target="_blank" rel="noopener"><b>Neural network from scratch</b><span>A NumPy classifier with numerical checks for every gradient</span><svg><use href="#up-right"/></svg></a>
+          <a href="https://github.com/Akshaybunny18/Air-Mouse" target="_blank" rel="noopener"><b>Air Mouse Remote</b><span>An Android trackpad and keyboard over Wi-Fi or Bluetooth</span><svg><use href="#up-right"/></svg></a>
           <a href="https://github.com/Akshaybunny18/rag_simple" target="_blank" rel="noopener"><b>RAGsimple</b><span>Document retrieval with FAISS and Sentence-Transformers</span><svg><use href="#up-right"/></svg></a>
           <a href="https://github.com/Akshaybunny18/Knapsack" target="_blank" rel="noopener"><b>Knapsack</b><span>A local workspace for course files, tasks and deadlines</span><svg><use href="#up-right"/></svg></a>
           <a href="https://github.com/Akshaybunny18/Advanced_C-Shell" target="_blank" rel="noopener"><b>Advanced C Shell</b><span>Unix job control, reliable UDP and scheduling in xv6</span><svg><use href="#up-right"/></svg></a>
@@ -95,8 +107,12 @@
         <a class="more" href="https://github.com/Akshaybunny18?tab=repositories" target="_blank" rel="noopener">All projects on GitHub <svg><use href="#up-right"/></svg></a>
       </div>
     </section>
-    <section id="lab" class="section" aria-labelledby="experiment">
-      <div class="wrap lab-grid">
+    <section id="lab" class="section" aria-label="Interactive lab">
+      <div class="wrap lab-tabs" role="group" aria-label="Choose an experiment">
+        <button type="button" aria-pressed="true" aria-controls="classifier"><span>01</span> Color bias</button>
+        <button type="button" aria-pressed="false" aria-controls="listing"><span>02</span> Listing rules</button>
+      </div>
+      <div id="classifier" class="wrap lab-grid">
         <div class="lab-copy">
           <div class="eyebrow">ML lab &nbsp; / &nbsp; SpuriousCNN</div>
           <h2 id="experiment">Shape or color<span>?</span></h2>
@@ -121,16 +137,47 @@
           <p id="lab-note" role="status">Both models run in your browser.</p>
         </div>
       </div>
+      <div id="listing" class="wrap lab-grid" hidden>
+        <div class="lab-copy">
+          <div class="eyebrow">Applied AI &nbsp; / &nbsp; Seller Listing Assistant</div>
+          <h2>Ready to publish<span>?</span></h2>
+          <p>A seller describes a product in plain English. The AI pulls out the details, but a separate check decides whether the listing can go live.</p>
+          <p><strong>Try publishing this draft.</strong> Headphones need at least two photos and a warranty term. Add the missing details and try again.</p>
+          <p>In the full app, Python checks each listing ID before publication and prevents duplicates. I tested the workflow with 18 offline unit tests.</p>
+          <a class="more" href="https://github.com/Akshaybunny18/ListingAgent/tree/main/AGENT_APP" target="_blank" rel="noopener">See the agent code <svg><use href="#up-right"/></svg></a>
+        </div>
+        <div class="bench seller">
+          <div class="product">
+            <svg viewBox="0 0 112 112" aria-hidden="true">
+              <defs><linearGradient id="pad" x2="1" y2="1"><stop stop-color="#7791ff"/><stop offset=".55" stop-color="#284ae4"/><stop offset="1" stop-color="#101f87"/></linearGradient></defs>
+              <rect width="112" height="112" rx="20" fill="#e2e8ff"/>
+              <g transform="rotate(-16 56 56)" fill="url(#pad)" stroke="none">
+                <path d="M21 65V51a35 35 0 0 1 70 0v14" stroke="url(#pad)" stroke-width="9" fill="none"/>
+                <path d="M24 43a33 33 0 0 1 64 0" stroke="#99afff" stroke-width="2" fill="none"/>
+                <rect x="13" y="50" width="25" height="38" rx="12"/><rect x="74" y="50" width="25" height="38" rx="12"/>
+                <rect x="29" y="47" width="15" height="45" rx="7" fill="#182775"/><rect x="68" y="47" width="15" height="45" rx="7" fill="#182775"/>
+                <path d="M34 53v31m40-31v31" stroke="#495cb2" stroke-width="2.5"/>
+              </g>
+            </svg>
+            <div><span class="eyebrow">Audio / Headphones</span><h3>Orbit One</h3><small>Wireless over-ear headphones · ₹2,499</small></div>
+          </div>
+          <div class="seller-row"><span>Product photos</span><div class="stepper"><button id="minus" aria-label="Remove a sample photo">−</button><output id="photos" aria-label="Photo count">1</output><button id="plus" aria-label="Add a sample photo">+</button></div></div>
+          <div class="seller-row"><label for="warranty">Warranty</label><select id="warranty"><option value="">Choose term</option><option value="6">6 months</option><option value="12">12 months</option><option value="24">24 months</option></select></div>
+          <div class="seller-feedback" role="status" id="verdict"></div>
+          <div class="seller-actions"><button id="publish" class="primary pill">Test publish <svg><use href="#right"/></svg></button><button id="restart">Reset</button></div>
+          <small>Local simulation. No live AI call or marketplace submission.</small>
+        </div>
+      </div>
     </section>
     <section id="about" class="section">
       <div class="wrap about-grid">
         <div>
           <h2>About me<span>.</span></h2>
-          <p>I’m a B.Tech student at IIIT Hyderabad, graduating in 2028. I work on AI inference and the software people use to get things done.</p>
+          <p>I’m a B.Tech student at IIIT Hyderabad, graduating in 2028. My week is split between benchmarking language models and building tools for student teams.</p>
           <h3>Efficient AI</h3>
-          <p>How much GPU memory can we save before a language model’s answers start getting worse? My honours research compares accuracy, latency, throughput and memory across AWQ, INT8, NF4 and BF16 using PyTorch and vLLM on the ADA cluster.</p>
+          <p>How much GPU memory can we save before a language model’s answers start getting worse? For my honours research with Prof. Priyesh Shukla, I run Qwen, BharatGen and Sarvam models on the ADA cluster and compare accuracy, latency and throughput across precision settings.</p>
           <h3>Forward deployed engineering</h3>
-          <p>I like working directly with the people using my software. At NSS, I worked with the student team from feature requests through deployment, including the API, database and automated checks for new code.</p>
+          <p>I like tracing a problem from a user’s screen back to the code. On Infinium, students had to wait for an email to send before registration finished. I moved that step into the background so they could finish signing up right away.</p>
           <a class="more" href="Akshay-Chanda-Resume.pdf" download>Download résumé <svg><use href="#down"/></svg></a>
         </div>
         <div class="experience">
@@ -158,7 +205,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© <span id="year">2026</span> Akshay Chanda</span><span>Hyderabad, India · <time></time> IST</span><a href="#home">Back to top <svg class="reverse"><use href="#down"/></svg></a></footer>
+  <footer class="wrap"><span>© <span id="year">2026</span> Akshay Chanda</span><span>Hyderabad, India · <time></time> IST</span><button id="pointer-setting" aria-pressed="true">Custom cursor</button><a href="#home">Back to top <svg class="reverse"><use href="#down"/></svg></a></footer>
   <dialog aria-labelledby="project-name">
     <button id="dismiss" aria-label="Close project"><svg><use href="#close"/></svg></button>
     <div id="details"></div>
