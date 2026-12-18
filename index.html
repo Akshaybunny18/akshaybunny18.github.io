@@ -1,17 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-background="black">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akshay Chanda — Software Engineer &amp; Applied AI</title>
-  <meta name="description" content="Akshay Chanda at IIIT Hyderabad. Projects in machine learning, distributed systems and full-stack software, with a focus on forward deployed engineering.">
+  <title>Akshay Chanda — Software Engineering, AI/ML &amp; FDE</title>
+  <meta name="description" content="Akshay Chanda at IIIT Hyderabad. SWE/SDE, AI/ML and forward deployed engineering projects spanning distributed systems, full-stack applications and efficient AI.">
   <link rel="canonical" href="https://akshaybunny18.github.io/">
-  <meta property="og:title" content="Akshay Chanda — Software Engineer &amp; Applied AI">
+  <meta property="og:title" content="Akshay Chanda — Software Engineering, AI/ML &amp; FDE">
   <meta property="og:description" content="Selected software and machine learning projects from IIIT Hyderabad.">
   <meta property="og:image" content="https://akshaybunny18.github.io/assets/share.png">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/ac.svg">
-  <script>try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <script>
+    try {
+      const selection = localStorage.getItem('portfolioBackground');
+      if (selection === 'light' || selection === 'noise') {
+        document.documentElement.dataset.background = selection;
+        document.documentElement.dataset.theme = selection === 'light' ? 'light' : 'dark';
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="interaction.css">
   <script defer src="site.js"></script>
@@ -44,7 +52,18 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="tools">
-        <button id="theme" aria-label="Toggle dark theme" aria-pressed="false"><svg><use href="#moon"/></svg><svg><use href="#sun"/></svg></button>
+        <div class="appearance">
+          <button id="theme" aria-label="Choose background, currently Black" aria-controls="backgrounds" aria-expanded="false">
+            <i class="swatch" aria-hidden="true"></i><span>Black</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          <div id="backgrounds" role="group" aria-label="Background" hidden>
+            <p class="eyebrow">Background</p>
+            <button data-choice="black" aria-pressed="true"><i class="swatch" aria-hidden="true"></i>Black</button>
+            <button data-choice="noise" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Noise</button>
+            <button data-choice="light" aria-pressed="false"><i class="swatch" aria-hidden="true"></i>Light</button>
+          </div>
+        </div>
         <a class="resume pill" href="Akshay-Chanda-Resume.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#up-right"/></svg></a>
         <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
       </div>
@@ -55,7 +74,7 @@
       <div class="intro">
         <div class="eyebrow status"><i></i>Open to opportunities</div>
         <h1 id="name">Akshay<br>Chanda<span>.</span></h1>
-        <p>I build <strong>software for 2,000+ students</strong> and research how to run <strong>AI models</strong> more efficiently at IIIT Hyderabad.</p>
+        <p>I build <strong>distributed systems</strong> and research <strong>efficient AI</strong>. At IIIT Hyderabad, I help run web apps used by <strong>2,000+ students</strong>.</p>
         <div class="actions">
           <a class="primary pill" href="#work">View work <svg><use href="#down"/></svg></a>
           <a href="https://github.com/Akshaybunny18" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg></a>
@@ -76,7 +95,10 @@
         </div>
         <figcaption>
           <button type="button" aria-label="Previous sculpture" id="prev"><svg class="reverse"><use href="#right"/></svg></button>
-          <span class="eyebrow" id="figure-title" aria-live="polite">Fig. 01 &nbsp; / &nbsp; Trefoil</span>
+          <a class="figure-track" href="#work" data-track="SWE/SDE" aria-live="polite">
+            <span class="eyebrow" id="figure-title">Fig. 01 &nbsp; / &nbsp; Trefoil</span>
+            <strong><span id="track-name">SWE/SDE projects</span><svg aria-hidden="true"><use href="#down"/></svg></strong>
+          </a>
           <button type="button" aria-label="Next sculpture" id="next"><svg><use href="#right"/></svg></button>
         </figcaption>
       </figure>
@@ -87,21 +109,21 @@
           <h2>Selected work<span>.</span></h2>
           <div class="filters" role="group" aria-label="Filter projects">
             <button aria-pressed="true">All</button>
+            <button aria-pressed="false" title="Software engineering and software development">SWE/SDE</button>
             <button aria-pressed="false">AI/ML</button>
+            <button aria-pressed="false" title="Forward deployed engineering">FDE</button>
             <button aria-pressed="false">Systems</button>
             <button aria-pressed="false">Full-stack</button>
-            <button aria-pressed="false" title="Forward deployed engineering">FDE</button>
           </div>
         </div>
         <p id="filter-note" role="status"></p>
         <div id="projects"></div>
         <details class="archive">
-          <summary>More projects <span class="eyebrow">06</span></summary>
+          <summary>More projects <span class="eyebrow">05</span></summary>
+          <a href="https://github.com/Akshaybunny18/Knapsack" target="_blank" rel="noopener"><b>Knapsack</b><span>A local workspace for course files, notes, links and deadlines</span><svg><use href="#up-right"/></svg></a>
           <a href="https://github.com/Akshaybunny18/NN_scratch" target="_blank" rel="noopener"><b>Neural network from scratch</b><span>A NumPy classifier with numerical checks for every gradient</span><svg><use href="#up-right"/></svg></a>
           <a href="https://github.com/Akshaybunny18/Air-Mouse" target="_blank" rel="noopener"><b>Air Mouse Remote</b><span>An Android trackpad and keyboard over Wi-Fi or Bluetooth</span><svg><use href="#up-right"/></svg></a>
           <a href="https://github.com/Akshaybunny18/rag_simple" target="_blank" rel="noopener"><b>RAGsimple</b><span>Document retrieval with FAISS and Sentence-Transformers</span><svg><use href="#up-right"/></svg></a>
-          <a href="https://github.com/Akshaybunny18/Knapsack" target="_blank" rel="noopener"><b>Knapsack</b><span>A local workspace for course files, tasks and deadlines</span><svg><use href="#up-right"/></svg></a>
-          <a href="https://github.com/Akshaybunny18/Advanced_C-Shell" target="_blank" rel="noopener"><b>Advanced C Shell</b><span>Unix job control, reliable UDP and scheduling in xv6</span><svg><use href="#up-right"/></svg></a>
           <a href="https://github.com/Akshaybunny18/Terminal-based-Mail-Service-System" target="_blank" rel="noopener"><b>Terminal Voicemail</b><span>Persistent mailboxes and priority queues in Java</span><svg><use href="#up-right"/></svg></a>
         </details>
         <a class="more" href="https://github.com/Akshaybunny18?tab=repositories" target="_blank" rel="noopener">All projects on GitHub <svg><use href="#up-right"/></svg></a>
@@ -117,8 +139,14 @@
           <div class="eyebrow">ML lab &nbsp; / &nbsp; SpuriousCNN</div>
           <h2 id="experiment">Shape or color<span>?</span></h2>
           <p>In my training data, most fours were magenta and most sixes were orange. Would a neural network call an orange four a six?</p>
-          <p><strong>Switch the ink to magenta</strong> or draw a digit. Both models see the same pixels. The larger model learned with color variation and a training rule that rewards agreement with grayscale predictions.</p>
+          <p><strong>Switch the ink to magenta</strong> or draw a digit. Both models see the same pixels. The larger CNN trained on varied colors and learned to match its predictions on grayscale copies.</p>
           <p>On 10,000 recolored MNIST test images, the baseline scored <strong>15.23%</strong> and the retrained model scored <strong>55.35%</strong>. Both still make mistakes.</p>
+          <details class="method">
+            <summary>How I trained the second CNN</summary>
+            <p>My Task 4 model uses 32, 64 and 128 channels in its three convolutional layers. I applied color jitter and combined cross-entropy with a KL divergence loss. The grayscale prediction served as a fixed target for the color prediction on each step.</p>
+            <p>The demo runs the saved weights from <code>robust_model.pth</code>. Training changed both the architecture and the loss, so the test measures their combined effect.</p>
+            <a href="https://github.com/Akshaybunny18/SpuriousCNN/blob/b3ef66c040d4fcecff01e4fc68ea74237a7de9f4/task4_intervention.py" target="_blank" rel="noopener">Training code ↗</a>
+          </details>
           <a class="more" href="https://github.com/Akshaybunny18/akshaybunny18.github.io/blob/main/tools/evaluate.py" target="_blank" rel="noopener">Reproduce the test <svg><use href="#up-right"/></svg></a>
         </div>
         <div class="bench" aria-label="Digit classifier">
@@ -173,7 +201,9 @@
       <div class="wrap about-grid">
         <div>
           <h2>About me<span>.</span></h2>
-          <p>I’m a B.Tech student at IIIT Hyderabad, graduating in 2028. My week is split between benchmarking language models and building tools for student teams.</p>
+          <p>I’m a B.Tech student at IIIT Hyderabad, graduating in 2028. I work across software engineering, AI research and deployment.</p>
+          <h3>Software engineering</h3>
+          <p>I build systems in C and web applications in JavaScript and Python. At NSS, I designed the React, FastAPI and MongoDB stack, set up automated checks for pull requests and packaged the app with Docker.</p>
           <h3>Efficient AI</h3>
           <p>How much GPU memory can we save before a language model’s answers start getting worse? For my honours research with Prof. Priyesh Shukla, I run Qwen, BharatGen and Sarvam models on the ADA cluster and compare accuracy, latency and throughput across precision settings.</p>
           <h3>Forward deployed engineering</h3>
@@ -194,7 +224,7 @@
       <div class="wrap">
         <div class="eyebrow status"><i></i>Open to opportunities</div>
         <h2>Let’s talk<span>.</span></h2>
-        <p class="roles">I’m looking for software engineering, AI/ML and forward deployed engineering roles.</p>
+        <p class="roles">I’m looking for software engineering and development (SWE/SDE), AI/ML and forward deployed engineering (FDE) roles.</p>
         <div class="contact-line"><a href="mailto:chanda.kumar@students.iiit.ac.in">chanda.kumar@students.iiit.ac.in</a>
         <button aria-label="Copy email address" id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a3 3 0 0 0-3-2H6a3 3 0 0 0-3 3v6a3 3 0 0 0 2 3"/></svg></button><span role="status"></span></div>
         <div class="profiles">

@@ -4,11 +4,11 @@
 
 My work in applied AI, systems and full-stack engineering. The landing page features a draggable sculpture with 130,640 points. Switch figures to see the points move between three parametric curves. Use the arrow keys to rotate and Home to reset.
 
-The custom pointer is optional. The footer switch saves your preference on the current device. Touch, reduced motion, forced colors, form controls and the digit canvas use the system pointer.
+Choose Black, Noise or Light from the header. Black is the default. Noise adds a static grain to the dark background. The background selector and the custom pointer switch in the footer remember your preferences on this device. Touch, reduced motion, forced colors, form controls and the digit canvas use the system pointer.
 
 ## Project walkthroughs
 
-Use the filters to explore projects by discipline, including forward deployed engineering. Open a project and choose **Copy link** to share a specific case study.
+Use the filters to explore projects by discipline. The three sculpture captions are shortcuts to software engineering (Trefoil), AI/ML (Orbit) and forward deployed engineering (Infinity). Open a project and choose **Copy link** to share a specific case study.
 
 [Try the listing rules](https://akshaybunny18.github.io/#lab-listing) on a fictional draft. The browser simulates the headphones photo and warranty checks and prevents a duplicate submission. The [full agent](https://github.com/Akshaybunny18/ListingAgent) handles natural language and other validation rules. The simulation has no external API calls and publishes nothing.
 

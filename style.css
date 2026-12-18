@@ -24,14 +24,22 @@
   scroll-padding-top: var(--head);
 }
 :root[data-theme="dark"] {
-  --bg: #0e1016;
-  --ink: #f6f7fc;
-  --muted: #adb3c4;
-  --line: #2a303d;
-  --accent: #809fff;
-  --surface: #141720;
-  --soft: #222737;
+  --bg: #000;
+  --ink: #f7f8fb;
+  --muted: #afb1bd;
+  --line: #272831;
+  --accent: #829fff;
+  --surface: #0d0e12;
+  --soft: #1a1b23;
   color-scheme: dark;
+}
+:root[data-background="noise"] {
+  --bg: #050506;
+  --grain: url("assets/grain.svg");
+}
+html[data-theme="dark"] :is(#work, #about) {
+  background-color: var(--bg);
+  background-image: var(--grain, none);
 }
 * {
   box-sizing: border-box;
@@ -46,6 +54,7 @@ p {
 }
 body {
   background: var(--bg);
+  background-image: var(--grain, none);
   color: var(--ink);
   font:
     16px/1.55 Inter,
@@ -132,6 +141,7 @@ header {
   top: 0;
   z-index: 3;
   background: var(--bg);
+  background-image: var(--grain, none);
   border-bottom: 1px solid var(--line);
 }
 .bar {
@@ -183,7 +193,6 @@ nav a[aria-current]:after {
   justify-self: end;
   gap: 18px;
 }
-#theme,
 #menu,
 #copy,
 #dismiss {
@@ -191,18 +200,86 @@ nav a[aria-current]:after {
   width: 40px;
   border-radius: 50%;
 }
-#theme:hover,
 #copy:hover,
 #dismiss:hover {
   background: var(--soft);
 }
-#theme svg + svg,
-[data-theme="dark"] #theme svg:first-child,
 #menu {
   display: none;
 }
-[data-theme="dark"] #theme svg + svg {
-  display: block;
+.appearance {
+  position: relative;
+}
+#theme {
+  height: 40px;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+#theme svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s;
+}
+#theme[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.swatch {
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  border: 1px solid #898c9c;
+  border-radius: 50%;
+  background: black;
+}
+[data-choice="noise"] .swatch,
+[data-background="noise"] #theme .swatch {
+  background:
+    radial-gradient(#d9dce7 0.7px, transparent 1px) 0 0 / 3px 3px,
+    #242631;
+}
+[data-choice="light"] .swatch,
+[data-background="light"] #theme .swatch {
+  background: white;
+}
+#backgrounds {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: 176px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 9px;
+  background: var(--surface);
+  box-shadow: 0 15px 36px #0002;
+}
+#backgrounds .eyebrow {
+  margin: 6px 10px 9px;
+  font-size: 10px;
+  color: var(--muted);
+}
+#backgrounds button {
+  display: flex;
+  gap: 11px;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#backgrounds button:hover,
+#backgrounds button[aria-pressed="true"] {
+  background: var(--soft);
+}
+#backgrounds button[aria-pressed="true"]:after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+  margin-right: 4px;
 }
 .pill {
   gap: 12px;
@@ -347,10 +424,28 @@ figcaption {
   margin-top: -5px;
   position: relative;
 }
-figcaption span {
-  font-size: 11px !important;
-  min-width: 148px;
+.figure-track {
+  display: grid;
+  gap: 3px;
+  min-width: 162px;
   text-align: center;
+}
+.figure-track .eyebrow {
+  font-size: 10px;
+}
+.figure-track strong {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 540;
+}
+.figure-track strong svg {
+  color: var(--accent);
+}
+.figure-track:hover strong {
+  color: var(--accent);
 }
 figcaption button {
   width: 33px;
@@ -414,6 +509,28 @@ footer {
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+/* Give the first project a full row whenever the selection is odd. */
+@media (min-width: 801px) {
+  #projects article:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    position: relative;
+    min-height: clamp(252px, 23vw, 340px);
+    justify-content: center;
+    padding-left: calc(50% + 14px);
+  }
+  #projects article:first-child:nth-last-child(odd) .cover {
+    position: absolute;
+    inset: 50% auto auto 0;
+    transform: translateY(-50%);
+    width: calc(50% - 14px);
+  }
+  #projects article:first-child:nth-last-child(odd) :is(.project, .project p) {
+    flex: none;
+  }
+  #projects article:first-child:nth-last-child(odd) .work-id {
+    margin-top: 0;
+  }
 }
 .resources {
   display: flex;
@@ -579,6 +696,26 @@ dialog p {
 }
 .lab-copy .more {
   margin-top: 25px;
+}
+.method {
+  margin-top: 20px;
+  font-size: 15px;
+}
+.method summary {
+  font-weight: 530;
+  cursor: pointer;
+}
+.method p {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.method a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+}
+.method code {
+  font-size: 0.92em;
 }
 .bench {
   background: var(--surface);
@@ -782,12 +919,27 @@ small {
   border-color: var(--accent);
   transform: translateY(-2px);
 }
-.profiles a:first-child svg:first-child {color: #0a75c9}
-.profiles a svg:last-child {width: 14px; height: 14px}
+.profiles a:first-child svg:first-child {
+  color: #0a75c9;
+}
+.profiles a svg:last-child {
+  width: 14px;
+  height: 14px;
+}
 @media (max-width: 580px) {
-  .profiles {display: grid; grid-template-columns: 1fr 1fr; gap: 10px}
-  .profiles a {justify-content: center; padding-inline: 6px; gap: 7px}
-  .profiles a:first-child {grid-column: 1 / -1}
+  .profiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .profiles a {
+    justify-content: center;
+    padding-inline: 6px;
+    gap: 7px;
+  }
+  .profiles a:first-child {
+    grid-column: 1 / -1;
+  }
 }
 footer {
   border-top: 1px solid var(--line);
@@ -853,7 +1005,14 @@ dialog h3 {
     max-width: 20em;
   }
   nav {
-    gap: 26px;
+    gap: 21px;
+  }
+  .tools {
+    gap: 10px;
+  }
+  .work-header {
+    flex-wrap: wrap;
+    gap: 22px;
   }
   .about-grid {
     gap: 6%;
@@ -870,7 +1029,18 @@ dialog h3 {
     justify-self: center;
   }
 }
+@media (min-width: 801px) and (max-width: 950px) {
+  .bar {
+    grid-template-columns: auto 1fr auto;
+  }
+  nav {
+    justify-self: center;
+  }
+}
 @media (max-width: 800px) {
+  #backgrounds {
+    right: -48px;
+  }
   .archive a {
     grid-template-columns: 1fr auto;
     gap: 4px 8px;
@@ -1003,6 +1173,15 @@ dialog h3 {
   }
 }
 @media (max-width: 420px) {
+  .figure-track {
+    min-width: 143px;
+  }
+  figcaption {
+    gap: 12px;
+  }
+  #backgrounds {
+    right: -68px;
+  }
   .bench {
     padding: 15px;
   }
@@ -1062,6 +1241,14 @@ dialog h3 {
   }
   #copy svg {
     width: 16px;
+  }
+}
+@media (max-width: 365px) {
+  #theme span {
+    display: none;
+  }
+  #theme {
+    gap: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

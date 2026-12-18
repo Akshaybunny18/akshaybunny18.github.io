@@ -7,6 +7,7 @@
   const degrees = (angle) => ((Math.round((angle * 180) / Math.PI) % 360) + 360) % 360;
   const { sin, cos, PI } = Math;
   const TAU = PI * 2;
+  const tracks = ["SWE/SDE", "AI/ML", "FDE"];
   const figures = [
     ["Trefoil", (t) => [sin(t) + 2 * sin(2 * t), cos(t) - 2 * cos(2 * t), -1.1 * sin(3 * t)], 0.79, -0.44],
     ["Orbit", (t) => [2.52 * cos(t), 2.52 * sin(t), 1.45 * sin(3 * t)], 0.96, 0.58],
@@ -124,6 +125,8 @@
     index = (index + step + figures.length) % figures.length;
     document.querySelector("#figure-title").textContent =
       "Fig. 0" + (index + 1) + "  /  " + figures[index][0];
+    document.querySelector(".figure-track").dataset.track = tracks[index];
+    document.querySelector("#track-name").textContent = tracks[index] + " projects";
     turn = tilt = 0;
     model();
     transition = reduced.matches ? null : { from: positions.slice(), start: performance.now() };

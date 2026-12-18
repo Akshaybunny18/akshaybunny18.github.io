@@ -1,5 +1,21 @@
 const projects = [
   {
+    name: "Distributed File System",
+    type: "Systems",
+    slug: "Network-File-System",
+    image: "network",
+    highlight: "Up to 16 servers",
+    summary:
+      "A file system built on TCP that supports concurrent editing, streaming and replication across up to 16 storage servers.",
+    stack: ["C", "POSIX threads", "Networking"],
+    problem:
+      "A client needs to locate a file and check permissions before reading it. Routing every byte through the service that makes those decisions would put it in the middle of every transfer.",
+    build:
+      "The name server indexes file paths in a trie, caches repeated lookups with an LRU policy and checks access rights. Authorized clients connect directly to the storage server for the transfer.",
+    result:
+      "Two clients can edit different sentences in the same document because the server locks individual sentences. The system checkpoints metadata every 30 seconds and replicates file data across storage servers.",
+  },
+  {
     name: "SpuriousCNN",
     type: "AI/ML",
     slug: "SpuriousCNN",
@@ -16,6 +32,22 @@ const projects = [
       "I generated a dataset with a 95% color bias, then used activation maximization and a from-scratch Grad-CAM implementation to inspect the features behind predictions.",
     result:
       "I trained a larger CNN with color jitter and a loss that rewards consistent predictions on color and grayscale views. In a fixed-seed evaluation of the published models on 10,000 recolored MNIST images, accuracy rose from 15.23% to 55.35%. You can run both models in your browser.",
+  },
+  {
+    name: "Advanced C Shell",
+    type: "Systems",
+    slug: "Advanced_C-Shell",
+    image: "shell",
+    highlight: "Shell · UDP · xv6",
+    summary:
+      "A Unix shell with job control, a reliable transport protocol over UDP and a comparison of CPU scheduling policies in xv6.",
+    stack: ["C", "POSIX", "UDP", "xv6"],
+    problem:
+      "A shell has to keep accepting commands while background processes run. For a pipeline, it also has to make sure each process reads from the right place and receives the right signals.",
+    build:
+      "I parsed command lines with a formal grammar, connected processes with pipes and used process groups for job control. I also built a sliding-window protocol over UDP and implemented scheduling policies inside xv6.",
+    result:
+      "The shell can run a pipeline in the background, redirect its output and bring a suspended job back to the foreground. Working on the kernel let me study how the scheduler shares CPU time between runnable processes.",
   },
   {
     name: "Seller Listing Assistant",
@@ -35,22 +67,6 @@ const projects = [
       "The model extracts fields from prose, bullet points or JSON. It can call tools to check the listing, publish it or bring in a human. Python code checks the category rules before allowing publication, even if the seller asks the model to skip validation.",
     result:
       "Sellers can correct a missing field in the same conversation. Retrying a successful publish won’t create a duplicate listing. I wrote 18 offline unit tests using a simulated language model so I could check the workflow without calling a live API.",
-  },
-  {
-    name: "Distributed File System",
-    type: "Systems",
-    slug: "Network-File-System",
-    image: "network",
-    highlight: "Up to 16 servers",
-    summary:
-      "A file system built on TCP that supports concurrent editing, streaming and replication across up to 16 storage servers.",
-    stack: ["C", "POSIX threads", "Networking"],
-    problem:
-      "A client needs to locate a file and check permissions before reading it. Routing every byte through the service that makes those decisions would put it in the middle of every transfer.",
-    build:
-      "The name server indexes file paths in a trie, caches repeated lookups with an LRU policy and checks access rights. Authorized clients connect directly to the storage server for the transfer.",
-    result:
-      "Two clients can edit different sentences in the same document because the server locks individual sentences. The system checkpoints metadata every 30 seconds and replicates file data across storage servers.",
   },
   {
     name: "Infinium",
@@ -135,12 +151,19 @@ dialog.onclick = (event) => {
 
 function showProjects(category) {
   $("#projects").replaceChildren();
-  $("#filter-note").textContent =
-    category === "FDE"
-      ? "Forward deployed engineering · How I handled missing product details and slow event registrations."
-      : "";
+  const notes = {
+    "SWE/SDE": "Software engineering · Distributed storage, operating systems and full-stack applications.",
+    FDE: "Forward deployed engineering · How I handled missing product details and slow event registrations.",
+    "AI/ML": "Applied AI · Explore color bias in a CNN and validation rules for a conversational agent.",
+  };
+  $("#filter-note").textContent = notes[category] || "";
   for (const project of projects) {
-    if (category === "FDE" ? !project.fde : category !== "All" && category !== project.type) continue;
+    const matches =
+      category === "All" ||
+      project.type === category ||
+      (category === "FDE" && project.fde) ||
+      (category === "SWE/SDE" && ["Systems", "Full-stack"].includes(project.type));
+    if (!matches) continue;
     const entry = document.createElement("article");
     const card = document.createElement("button");
     card.className = "project";
@@ -163,25 +186,63 @@ function showProjects(category) {
     $("#projects").append(entry);
   }
 }
-for (const button of buttons)
-  button.onclick = () => {
-    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    showProjects(button.textContent);
-  };
-showProjects("All");
+function filterProjects(track) {
+  buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === track)));
+  showProjects(track);
+}
+for (const button of buttons) button.onclick = () => filterProjects(button.textContent);
+$(".figure-track").onclick = (event) => filterProjects(event.currentTarget.dataset.track);
+$(".actions .primary").onclick = () => filterProjects("All");
+filterProjects("All");
 followProject();
 
 const root = document.documentElement;
 const theme = $("#theme");
-theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-theme.onclick = () => {
-  const dark = root.dataset.theme !== "dark";
-  root.dataset.theme = dark ? "dark" : "light";
-  theme.setAttribute("aria-pressed", String(dark));
+const choices = $("#backgrounds");
+function setBackground(value) {
+  root.dataset.background = value;
+  root.dataset.theme = value === "light" ? "light" : "dark";
+  for (const choice of choices.querySelectorAll("button")) {
+    const selected = choice.dataset.choice === value;
+    choice.setAttribute("aria-pressed", String(selected));
+    if (selected) {
+      theme.querySelector("span").textContent = choice.textContent;
+      theme.setAttribute("aria-label", "Choose background, currently " + choice.textContent);
+    }
+  }
+}
+function toggleBackground(open) {
+  choices.hidden = !open;
+  theme.setAttribute("aria-expanded", String(open));
+  if (open) {
+    setMenu(false);
+    choices.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  }
+}
+setBackground(root.dataset.background);
+theme.onclick = () => toggleBackground(choices.hidden);
+choices.addEventListener("click", (event) => {
+  const choice = event.target.closest("button");
+  if (!choice) return;
+  setBackground(choice.dataset.choice);
   try {
-    localStorage.theme = root.dataset.theme;
+    localStorage.setItem("portfolioBackground", choice.dataset.choice);
   } catch {}
-};
+  toggleBackground(false);
+  theme.focus({ preventScroll: true });
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".appearance")) toggleBackground(false);
+});
+document.addEventListener("focusin", (event) => {
+  if (!event.target.closest(".appearance")) toggleBackground(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !choices.hidden) {
+    toggleBackground(false);
+    theme.focus();
+  }
+});
 
 const nav = $("#nav");
 const menu = $("#menu");
