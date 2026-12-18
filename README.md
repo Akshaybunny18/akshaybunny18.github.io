@@ -4,7 +4,7 @@
 
 My work in applied AI, systems and full-stack engineering. The landing page features a draggable sculpture with 130,640 points. Switch figures to see the points move between three parametric curves. Use the arrow keys to rotate and Home to reset.
 
-Choose Black, Noise or Light from the header. Black is the default. Noise adds a static grain to the dark background. The background selector and the custom pointer switch in the footer remember your preferences on this device. Touch, reduced motion, forced colors, form controls and the digit canvas use the system pointer.
+Choose Black or Light from the header. Black is the default. The background selector and the custom pointer switch in the footer remember your preferences on this device. Touch, reduced motion, forced colors, form controls and the digit canvas use the system pointer.
 
 ## Project walkthroughs
 
@@ -30,7 +30,7 @@ The site uses self-hosted Inter and IBM Plex Mono. Both font licenses are includ
 
 [Try the two models](https://akshaybunny18.github.io/#lab) on a sample or a drawing. The JavaScript inference code in `lab.js` uses the [SpuriousCNN checkpoints](https://github.com/Akshaybunny18/SpuriousCNN/tree/b3ef66c040d4fcecff01e4fc68ea74237a7de9f4). The browser loads `assets/weights.js` as the demo approaches the viewport. It contains little-endian float32 weights and biases for c1, c2, c3 and fc, first for the baseline and then the retrained model. No drawings are uploaded.
 
-The percentages in the demo are softmax scores on a single input. The samples use original vector strokes and fixed background noise. They are separate from the evaluation set.
+The digit canvas defaults to Black. Select Noise to restore the original fixed noise pattern. Switching preserves the drawing and ink, reruns both models on the displayed pixels and remembers the choice independently of the page theme. The percentages are softmax scores for one input. The samples use original vector strokes and are separate from the evaluation set.
 
 ### Reproduce the benchmark
 

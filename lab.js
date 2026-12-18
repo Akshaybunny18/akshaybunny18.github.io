@@ -10,6 +10,27 @@
   pen.lineJoin = pen.lineCap = "round";
   const sample = get("sample");
   const note = get("lab-note");
+  const backgrounds = document.querySelectorAll("[data-canvas-bg]");
+  let noisy = false;
+  try {
+    noisy = localStorage.getItem("digitBackground") === "noise";
+  } catch {}
+  function syncBackground() {
+    for (const button of backgrounds) {
+      button.setAttribute("aria-pressed", String((button.dataset.canvasBg === "noise") === noisy));
+    }
+  }
+  for (const button of backgrounds) {
+    button.onclick = () => {
+      noisy = button.dataset.canvasBg === "noise";
+      syncBackground();
+      draw();
+      try {
+        localStorage.setItem("digitBackground", button.dataset.canvasBg);
+      } catch {}
+    };
+  }
+  syncBackground();
   const digitPaths = [
     "M16 5C8 3 2 23 12 23C21 23 24 4 16 5Z",
     "M11 9L16 5L13 23",
@@ -98,7 +119,8 @@
     for (let i = 0; i < 784; i++) {
       const a = mask[i * 4 + 3] / 255;
       for (let c = 0; c < 3; c++) {
-        const value = Math.floor(a * palette[color][1 + c] + (1 - a) * noise[i * 3 + c]);
+        const background = noisy ? noise[i * 3 + c] : 0;
+        const value = Math.floor(a * palette[color][1 + c] + (1 - a) * background);
         input[c * 784 + i] = value / 255;
         frame.data[i * 4 + c] = value;
       }

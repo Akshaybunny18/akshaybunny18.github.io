@@ -33,13 +33,8 @@
   --soft: #1a1b23;
   color-scheme: dark;
 }
-:root[data-background="noise"] {
-  --bg: #050506;
-  --grain: url("assets/grain.svg");
-}
 html[data-theme="dark"] :is(#work, #about) {
   background-color: var(--bg);
-  background-image: var(--grain, none);
 }
 * {
   box-sizing: border-box;
@@ -54,7 +49,6 @@ p {
 }
 body {
   background: var(--bg);
-  background-image: var(--grain, none);
   color: var(--ink);
   font:
     16px/1.55 Inter,
@@ -141,7 +135,6 @@ header {
   top: 0;
   z-index: 3;
   background: var(--bg);
-  background-image: var(--grain, none);
   border-bottom: 1px solid var(--line);
 }
 .bar {
@@ -232,8 +225,7 @@ nav a[aria-current]:after {
   border-radius: 50%;
   background: black;
 }
-[data-choice="noise"] .swatch,
-[data-background="noise"] #theme .swatch {
+[data-canvas-bg="noise"] .swatch {
   background:
     radial-gradient(#d9dce7 0.7px, transparent 1px) 0 0 / 3px 3px,
     #242631;
@@ -760,7 +752,50 @@ dialog p {
   cursor: crosshair;
   border-radius: 14px;
   touch-action: none;
-  background: #181920;
+  background: #000;
+  outline: 1px solid var(--line);
+}
+.digit-background {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 520;
+}
+.digit-background > div {
+  display: flex;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 3px;
+}
+.digit-background button {
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 13px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.digit-background button:hover {
+  color: var(--accent);
+}
+.digit-background button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 1px 4px #0002;
+}
+.digit-background .swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+@media (max-width: 420px) {
+  .digit-background {font-size: 13px}
+  .digit-background button {padding-inline: 8px;gap: 5px}
 }
 .outputs div {
   font-size: 14px;
