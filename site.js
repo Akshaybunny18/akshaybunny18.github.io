@@ -5,14 +5,14 @@ const projects = [
     slug: "SpuriousCNN",
     image: "digits",
     summary:
-      "How I traced a CNN’s reliance on color and raised accuracy on unfamiliar digit colors from 11.2% to 95.3%.",
+      "Two neural networks, one handwritten digit. Change its color to see how each model makes a prediction.",
     stack: ["PyTorch", "CNNs", "Grad-CAM"],
     problem:
       "On Colored MNIST, a digit usually appears in the same color. A classifier can get most examples right by learning the color and ignoring the shape. I wanted to see exactly where that shortcut showed up.",
     build:
       "I generated a dataset with a 95% color bias, then used activation maximization and a from-scratch Grad-CAM implementation to inspect the features behind predictions.",
     result:
-      "I trained a larger CNN with color jitter and a loss that encourages consistent predictions on color and grayscale views. Accuracy on the out-of-distribution test went from 11.2% to 95.3%, while in-distribution validation accuracy fell from 97.5% to 94.4%.",
+      "I trained a larger CNN with color jitter and a loss that rewards consistent predictions on color and grayscale views. In a fixed-seed evaluation of the published models on 10,000 recolored MNIST images, accuracy rose from 15.23% to 55.35%. You can run both models in your browser.",
   },
   {
     name: "Seller Listing Assistant",
@@ -79,7 +79,10 @@ function openProject(project) {
     <div class="project-links">
       <a class="pill primary" target="_blank" rel="noopener" href="https://github.com/Akshaybunny18/${project.slug}">View on GitHub ${arrow}</a>
       ${project.demo ? `<a class="more" target="_blank" rel="noopener" href="${project.demo}">Live demo ${arrow}</a>` : ""}
+      ${project.slug === "SpuriousCNN" ? '<a class="more lab-link" href="#lab">Try the models ↓</a>' : ""}
     </div>`;
+  const toLab = dialog.querySelector(".lab-link");
+  if (toLab) toLab.onclick = () => dialog.close();
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -97,6 +100,7 @@ function showProjects(category) {
   $("#projects").replaceChildren();
   for (const project of projects) {
     if (category !== "All" && category !== project.type) continue;
+    const entry = document.createElement("article");
     const card = document.createElement("button");
     card.className = "project";
     card.setAttribute("aria-label", "Read about " + project.name);
@@ -107,7 +111,14 @@ function showProjects(category) {
       <div class="card-title"><h3>${project.name}</h3>${arrow}</div>
       <p id="${project.image}-summary">${project.summary}</p>${stack(project)}`;
     card.onclick = () => openProject(project);
-    $("#projects").append(card);
+    const resources = document.createElement("div");
+    resources.className = "resources";
+    resources.innerHTML = `
+      <a href="https://github.com/Akshaybunny18/${project.slug}" aria-label="${project.name} on GitHub" target="_blank" rel="noopener"><svg><use href="#github"/></svg>Source</a>
+      ${project.demo ? `<a target="_blank" rel="noopener" href="${project.demo}">Live demo ${arrow}</a>` : ""}
+      ${project.slug === "SpuriousCNN" ? '<a href="#lab">Try the models <svg><use href="#down"/></svg></a>' : ""}`;
+    entry.append(card, resources);
+    $("#projects").append(entry);
   }
 }
 for (const button of buttons)

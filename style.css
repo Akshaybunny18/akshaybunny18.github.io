@@ -330,14 +330,14 @@ figure {
   aspect-ratio: 8/7;
   background: radial-gradient(ellipse closest-side, #345fff0c, transparent);
 }
-canvas {
+.stage canvas {
   display: block;
   width: 100%;
   height: 100%;
   cursor: grab;
   touch-action: pan-y;
 }
-canvas:active {
+.stage canvas:active {
   cursor: grabbing;
 }
 figcaption {
@@ -410,7 +410,38 @@ footer {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 54px 28px;
 }
+#projects article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.resources {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 12px;
+}
+.resources a {
+  font-size: 14px;
+  font-weight: 520;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+}
+.resources a + a {
+  color: var(--accent);
+}
+.resources a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.resources svg {
+  width: 16px;
+  height: 16px;
+}
 .project {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -481,10 +512,185 @@ dialog p {
   padding-bottom: 5px;
   margin-top: 36px;
 }
-#work .more {
-  margin: 60px auto 0;
+#work > .wrap > .more {
+  margin: 32px auto 0;
   display: flex;
   width: fit-content;
+}
+.archive {
+  margin-top: 58px;
+  border-block: 1px solid var(--line);
+}
+.archive summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 20px;
+  padding: 21px 0;
+}
+.archive summary::-webkit-details-marker {
+  display: none;
+}
+.archive summary .eyebrow {
+  margin-left: 6px;
+  color: var(--accent);
+  vertical-align: super;
+}
+.archive summary:after {
+  content: "+";
+  float: right;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 400;
+}
+.archive[open] summary:after {
+  content: "−";
+}
+.archive a {
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: 26% 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.archive b {
+  font-weight: 550;
+}
+.archive a span {
+  color: var(--muted);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: 43% 51%;
+  gap: 6%;
+  align-items: center;
+}
+.lab-copy .eyebrow {
+  color: var(--accent);
+  margin-bottom: 17px;
+}
+.lab-copy p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: clamp(16px, 1.3vw, 19px);
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+.lab-copy .more {
+  margin-top: 25px;
+}
+.bench {
+  background: var(--surface);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: clamp(20px, 2.4vw, 38px);
+  box-shadow: 0 12px 50px #20377009;
+}
+.bench-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 530;
+}
+.bench-head select {
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+  border: none;
+  font: inherit;
+  padding: 9px;
+  border-radius: 10px;
+}
+.bench-head button {
+  margin-left: auto;
+  padding: 7px;
+  color: var(--accent);
+}
+.comparison {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 45% 1fr;
+  gap: 7%;
+  margin: 22px 0;
+}
+#digit {
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  display: block;
+  cursor: crosshair;
+  border-radius: 14px;
+  touch-action: none;
+  background: #181920;
+}
+.outputs div {
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--muted);
+}
+.outputs div + div {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.outputs output {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 1.1em;
+  font-size: clamp(36px, 3.8vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+.outputs b {
+  font-weight: 580;
+}
+.outputs span {
+  color: var(--accent);
+  font:
+    14px Mono,
+    monospace;
+  letter-spacing: -0.035em;
+}
+.inks {
+  display: flex;
+  justify-content: space-between;
+}
+.inks button {
+  width: 10%;
+  height: 40px;
+}
+.inks button:after {
+  content: "";
+  width: min(62%, 26px);
+  aspect-ratio: 1;
+  background: var(--ink-color);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #11122219 inset;
+}
+.inks button[aria-pressed="true"]:after {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+#lab-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+  text-align: center;
+}
+#lab-note button {
+  text-decoration: underline;
+}
+#about {
+  background: var(--surface);
+}
+.about-grid > div:first-child h3 {
+  font-size: 21px;
+  margin: 26px 0 -7px;
+  letter-spacing: -0.035em;
 }
 .about-grid {
   display: grid;
@@ -625,7 +831,30 @@ dialog h3 {
     gap: 6%;
   }
 }
+@media (max-width: 930px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .bench {
+    width: 100%;
+    max-width: 590px;
+    justify-self: center;
+  }
+}
 @media (max-width: 800px) {
+  .archive a {
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+  }
+  .archive a span {
+    grid-row: 2;
+    font-size: 14px;
+  }
+  .archive svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
   :root {
     --head: 70px;
   }
@@ -746,6 +975,35 @@ dialog h3 {
   }
 }
 @media (max-width: 420px) {
+  .bench {
+    padding: 15px;
+  }
+  .comparison {
+    grid-template-columns: 47% 1fr;
+    gap: 5%;
+    margin: 16px 0 10px;
+  }
+  .outputs div {
+    font-size: 12px;
+  }
+  .outputs div + div {
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+  .outputs output {
+    font-size: 32px;
+    gap: 7px;
+  }
+  .outputs span {
+    font-size: 11px;
+  }
+  .bench-head {
+    gap: 6px;
+    font-size: 13px;
+  }
+  nav a {
+    font-size: 13px;
+  }
   .hero {
     padding-top: 48px;
     gap: 20px;

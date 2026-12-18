@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
   <script defer src="sculpture.js"></script>
+  <script defer src="lab.js"></script>
 </head>
 <body id="home">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -35,6 +36,7 @@
       <nav id="nav" aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
         <a href="#work">Work</a>
+        <a href="#lab">ML lab</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -60,7 +62,7 @@
       </div>
       <figure aria-label="Interactive mathematical sculptures">
         <div class="stage">
-          <canvas width="1200" height="1050" aria-hidden="true"></canvas>
+          <canvas width="1200" height="1050" tabindex="0" role="img" aria-label="Point sculpture. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
         </div>
         <figcaption>
           <button type="button" aria-label="Previous sculpture" id="prev"><svg class="reverse"><use href="#right"/></svg></button>
@@ -81,24 +83,61 @@
           </div>
         </div>
         <div id="projects"></div>
+        <details class="archive">
+          <summary>More projects <span class="eyebrow">04</span></summary>
+          <a href="https://github.com/Akshaybunny18/rag_simple" target="_blank" rel="noopener"><b>RAGsimple</b><span>Document retrieval with FAISS and Sentence-Transformers</span><svg><use href="#up-right"/></svg></a>
+          <a href="https://github.com/Akshaybunny18/Knapsack" target="_blank" rel="noopener"><b>Knapsack</b><span>A local workspace for course files, tasks and deadlines</span><svg><use href="#up-right"/></svg></a>
+          <a href="https://github.com/Akshaybunny18/Advanced_C-Shell" target="_blank" rel="noopener"><b>Advanced C Shell</b><span>Unix job control, reliable UDP and scheduling in xv6</span><svg><use href="#up-right"/></svg></a>
+          <a href="https://github.com/Akshaybunny18/Terminal-based-Mail-Service-System" target="_blank" rel="noopener"><b>Terminal Voicemail</b><span>Persistent mailboxes and priority queues in Java</span><svg><use href="#up-right"/></svg></a>
+        </details>
         <a class="more" href="https://github.com/Akshaybunny18?tab=repositories" target="_blank" rel="noopener">All projects on GitHub <svg><use href="#up-right"/></svg></a>
+      </div>
+    </section>
+    <section id="lab" class="section" aria-labelledby="experiment">
+      <div class="wrap lab-grid">
+        <div class="lab-copy">
+          <div class="eyebrow">ML lab &nbsp; / &nbsp; SpuriousCNN</div>
+          <h2 id="experiment">Shape or color<span>?</span></h2>
+          <p>In my training data, most fours were magenta and most sixes were orange. Would a neural network call an orange four a six?</p>
+          <p><strong>Switch the ink to magenta</strong> or draw a digit. Both models see the same pixels. The larger model learned with color variation and a training rule that rewards agreement with grayscale predictions.</p>
+          <p>On 10,000 recolored MNIST test images, the baseline scored <strong>15.23%</strong> and the retrained model scored <strong>55.35%</strong>. Both still make mistakes.</p>
+          <a class="more" href="https://github.com/Akshaybunny18/akshaybunny18.github.io/blob/main/tools/evaluate.py" target="_blank" rel="noopener">Reproduce the test <svg><use href="#up-right"/></svg></a>
+        </div>
+        <div class="bench" aria-label="Digit classifier">
+          <div class="bench-head"><label for="sample">Input</label>
+            <select id="sample" aria-label="Choose a sample digit"></select>
+            <button id="clear" type="button">Clear</button>
+          </div>
+          <div class="comparison">
+            <canvas id="digit" width="28" height="28" aria-label="Draw a digit here or choose a sample above"></canvas>
+            <div class="outputs" aria-live="polite" aria-atomic="true">
+              <div>Baseline CNN <output id="base-result">–</output></div>
+              <div>Retrained CNN <output id="robust-result">–</output></div>
+            </div>
+          </div>
+          <div class="inks" role="group" aria-label="Ink color"></div>
+          <p id="lab-note" role="status">Both models run in your browser.</p>
+        </div>
       </div>
     </section>
     <section id="about" class="section">
       <div class="wrap about-grid">
         <div>
           <h2>About me<span>.</span></h2>
-          <p>I’m a B.Tech student at IIIT Hyderabad, graduating in 2028. My honours research asks how much memory we can save when serving a language model before its answers start getting worse.</p>
-          <p>At CVEST and CSG, I use PyTorch and vLLM to compare model accuracy, latency, throughput and GPU memory across different levels of precision. I run these experiments on the institute’s ADA computing cluster.</p>
-          <p>What draws me to forward deployed engineering is working directly with the people using my software. On campus, I work with student teams from the first feature request through deployment and maintenance.</p>
+          <p>I’m a B.Tech student at IIIT Hyderabad, graduating in 2028. I work on AI inference and the software people use to get things done.</p>
+          <h3>Efficient AI</h3>
+          <p>How much GPU memory can we save before a language model’s answers start getting worse? My honours research compares accuracy, latency, throughput and memory across AWQ, INT8, NF4 and BF16 using PyTorch and vLLM on the ADA cluster.</p>
+          <h3>Forward deployed engineering</h3>
+          <p>I like working directly with the people using my software. At NSS, I worked with the student team from feature requests through deployment, including the API, database and automated checks for new code.</p>
           <a class="more" href="Akshay-Chanda-Resume.pdf" download>Download résumé <svg><use href="#down"/></svg></a>
         </div>
         <div class="experience">
-          <h3 class="eyebrow">Experience at IIIT Hyderabad</h3>
+          <h3 class="eyebrow">Experience &amp; achievements</h3>
           <div class="research">CVEST &amp; CSG<small>Undergraduate researcher · April 2026 – Present</small></div>
           <a href="https://nss.iiit.ac.in/" target="_blank" rel="noopener"><span>NSS IIIT Hyderabad <small>Designed the React, FastAPI and MongoDB stack</small></span><svg><use href="#up-right"/></svg></a>
           <a href="https://parliament.iiit.ac.in/" target="_blank" rel="noopener"><span>Students’ Parliament <small>Maintaining the SvelteKit portal and its deployment</small></span><svg><use href="#up-right"/></svg></a>
           <a href="https://felicity.iiit.ac.in/" target="_blank" rel="noopener"><span>Felicity <small>Web developer · Festival tech team</small></span><svg><use href="#up-right"/></svg></a>
+          <a href="https://codeforces.com/profile/akshaybunny18" target="_blank" rel="noopener"><span>Codeforces <small>Specialist · Peak rating 1429</small></span><svg><use href="#up-right"/></svg></a>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 // Sample a twisted tube around a space curve, then project the point cloud.
 (() => {
-  const canvas = document.querySelector("canvas");
+  const canvas = document.querySelector(".stage canvas");
   const ctx = canvas.getContext("2d");
   const { sin, cos, PI } = Math;
   const TAU = PI * 2;
@@ -103,6 +103,30 @@
     schedule();
   });
   canvas.addEventListener("lostpointercapture", () => (drag = null));
+  canvas.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    switch (event.key) {
+      case "ArrowLeft":
+        turn -= 0.15;
+        break;
+      case "ArrowRight":
+        turn += 0.15;
+        break;
+      case "ArrowUp":
+        tilt += 0.15;
+        break;
+      case "ArrowDown":
+        tilt -= 0.15;
+        break;
+      case "Home":
+        turn = tilt = 0;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    schedule();
+  });
   document.querySelector("#next").onclick = () => change(1);
   document.querySelector("#prev").onclick = () => change(-1);
   new MutationObserver(schedule).observe(document.documentElement, {
